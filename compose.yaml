@@ -10,7 +10,10 @@ services:
       - redis_net
     volumes:
       - ${PWD}:/app
+      - dev-cache:/root/.cache
     working_dir: /app
 networks:
   redis_net:
     external: true
+volumes:
+  dev-cache:
