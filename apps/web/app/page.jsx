@@ -22,7 +22,7 @@ const Home = () => {
             src="/profile.png"
             width={128}
             height={128}
-            loading="eager"
+            priority
           />
           <h2>Tarun Sri Sai</h2>
 
