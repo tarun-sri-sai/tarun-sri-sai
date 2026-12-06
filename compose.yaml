@@ -8,6 +8,8 @@ services:
       - .env
     networks:
       - redis_net
+    ports:
+      - 3000:3000
     volumes:
       - ${PWD}:/app
       - dev-cache:/root/.cache
