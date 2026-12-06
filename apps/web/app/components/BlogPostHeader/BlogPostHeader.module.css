@@ -1,0 +1,17 @@
+.lastEdited {
+  text-align: right;
+}
+
+.postMetaCommon {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.postMetaGlobal {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: var(--color-scheme-accent);
+  justify-content: space-between;
+  padding: 2rem 0 0 0;
+}
