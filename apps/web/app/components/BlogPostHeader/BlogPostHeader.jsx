@@ -25,6 +25,7 @@ const BlogPostHeader = async ({ heading, tags }) => {
             alt="Profile picture"
             width={32}
             height={32}
+            loading="eager"
           />
           <a href={`mailto:${emailResult}`}>Tarun Sri Sai</a>
         </div>
