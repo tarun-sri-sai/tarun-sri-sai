@@ -13,9 +13,11 @@ services:
     volumes:
       - ${PWD}:/app
       - dev-cache:/root/.cache
+      - dev-vercel-cli-data:/root/.local/share/com.vercel.cli
     working_dir: /app
 networks:
   redis_net:
     external: true
 volumes:
   dev-cache:
+  dev-vercel-cli-data:
