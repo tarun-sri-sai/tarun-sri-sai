@@ -1,5 +1,14 @@
+.post main p,
+.post main li {
+  line-height: 1.7;
+}
+
 .post main p {
   text-align: justify;
+}
+
+.post main > p {
+  margin: 1.25rem 0;
 }
 
 @media (max-width: 768px) {
