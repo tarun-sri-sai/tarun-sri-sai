@@ -27,7 +27,9 @@ const getBlogHistorySlugs = async () => {
   return result;
 };
 
-export const getBlogHistorySlugsCached = cached(getBlogHistorySlugs);
+export const getBlogHistorySlugsCached = cached(getBlogHistorySlugs, {
+  key: "blog-history:getBlogHistorySlugs",
+});
 
 const getBlogHistory = async (slug) => {
   const db = getDb();
@@ -45,4 +47,6 @@ const getBlogHistory = async (slug) => {
   return result;
 };
 
-export const getBlogHistoryCached = cached(getBlogHistory);
+export const getBlogHistoryCached = cached(getBlogHistory, {
+  key: "blog-history:getBlogHistory",
+});
