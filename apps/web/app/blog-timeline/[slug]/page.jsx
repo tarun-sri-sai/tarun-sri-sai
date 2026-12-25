@@ -36,8 +36,7 @@ const BlogTimelineSlugPage = async ({ params }) => {
             {[...historyResult.rows]
               .sort(
                 (a, b) =>
-                  new Date(b[columnMap["created_at"]] * 1000) -
-                  new Date(a[columnMap["created_at"]] * 1000),
+                  b[columnMap["created_at"]] - a[columnMap["created_at"]],
               )
               .map((r) => {
                 const createdAt = r[columnMap["created_at"]];

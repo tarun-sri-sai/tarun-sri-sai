@@ -27,8 +27,7 @@ const BlogPage = async () => {
             {[...recentBlogsResult.rows]
               .sort(
                 (a, b) =>
-                  new Date(b[columnMap["created_at"]]) -
-                  new Date(a[columnMap["created_at"]]),
+                  b[columnMap["created_at"]] - a[columnMap["created_at"]],
               )
               .map((r) => (
                 <li key={r[columnMap["slug"]]}>

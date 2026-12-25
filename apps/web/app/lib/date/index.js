@@ -4,6 +4,7 @@ const relativeTimeFormat = new Intl.RelativeTimeFormat("en", {
 
 const absoluteDateFormat = new Intl.DateTimeFormat("en", {
   dateStyle: "medium",
+  timeStyle: "short",
   timeZone: "UTC",
 });
 
