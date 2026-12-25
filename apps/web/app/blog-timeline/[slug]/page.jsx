@@ -1,6 +1,11 @@
 import ListingPageHeader from "@/components/ListingPageHeader/ListingPageHeader";
 import Link from "next/link";
 import { getBlogHistoryCached } from "@/lib/db/blog-history";
+import {
+  formatAbsoluteDate,
+  formatRelativeDate,
+  toIsoString,
+} from "@/lib/date";
 
 export const revalidate = 86400;
 
@@ -31,18 +36,25 @@ const BlogTimelineSlugPage = async ({ params }) => {
             {[...historyResult.rows]
               .sort(
                 (a, b) =>
-                  new Date(b[columnMap["created_at"]]) -
-                  new Date(a[columnMap["created_at"]]),
+                  new Date(b[columnMap["created_at"]] * 1000) -
+                  new Date(a[columnMap["created_at"]] * 1000),
               )
-              .map((r) => (
-                <li key={r[columnMap["created_at"]]}>
-                  <Link
-                    href={`/blog-timeline/${slug}/${r[columnMap["created_at"]]}`}
-                  >
-                    {new Date(r[columnMap["created_at"]] * 1000).toString()}
-                  </Link>
-                </li>
-              ))}
+              .map((r) => {
+                const createdAt = r[columnMap["created_at"]];
+
+                return (
+                  <li key={createdAt}>
+                    <Link href={`/blog-timeline/${slug}/${createdAt}`}>
+                      <time
+                        dateTime={toIsoString(createdAt)}
+                        title={formatAbsoluteDate(createdAt)}
+                      >
+                        {formatRelativeDate(createdAt)}
+                      </time>
+                    </Link>
+                  </li>
+                );
+              })}
           </ul>
         </section>
       </main>
