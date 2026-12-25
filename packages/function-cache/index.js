@@ -28,13 +28,16 @@ const getCache = () => {
   return cache;
 };
 
-export const cached = (fn, { ttl } = {}) => {
+export const cached = (fn, { ttl, key: explicitKey } = {}) => {
+  // Function names can be minified and collide between modules.
+  const fnKey = explicitKey ?? fn.toString();
+
   return async (...args) => {
     const cache = getCache();
 
     const key = crypto
       .createHash("sha256")
-      .update(`${fn.name}:${stringify(args)}`)
+      .update(`${fnKey}:${stringify(args)}`)
       .digest("hex");
 
     const cachedValue = await cache.get(key);

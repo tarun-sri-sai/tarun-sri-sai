@@ -47,7 +47,9 @@ const getRecentBlogs = async () => {
   return result;
 };
 
-export const getRecentBlogsCached = cached(getRecentBlogs);
+export const getRecentBlogsCached = cached(getRecentBlogs, {
+  key: "blog:getRecentBlogs",
+});
 const getBlog = async (slug) => {
   const db = getDb();
   const result = await db.execute({
@@ -70,7 +72,7 @@ const getBlog = async (slug) => {
   return result;
 };
 
-export const getBlogCached = cached(getBlog);
+export const getBlogCached = cached(getBlog, { key: "blog:getBlog" });
 
 const getBlogTags = async (blogId) => {
   const db = getDb();
@@ -92,7 +94,9 @@ const getBlogTags = async (blogId) => {
   return result.rows.map((tr) => tr[columnMap["title"]]);
 };
 
-export const getBlogTagsCached = cached(getBlogTags);
+export const getBlogTagsCached = cached(getBlogTags, {
+  key: "blog:getBlogTags",
+});
 
 const getEmail = async () => {
   const db = getDb();
@@ -109,4 +113,4 @@ const getEmail = async () => {
   return email;
 };
 
-export const getEmailCached = cached(getEmail);
+export const getEmailCached = cached(getEmail, { key: "blog:getEmail" });

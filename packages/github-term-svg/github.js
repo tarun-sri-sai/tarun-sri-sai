@@ -54,7 +54,9 @@ const getRepositories = async (top = 100) => {
   return data.user.repositories.nodes.map((repo) => repo.name);
 };
 
-const getRepositoriesCached = cached(getRepositories);
+const getRepositoriesCached = cached(getRepositories, {
+  key: "github-term-svg:getRepositories",
+});
 
 const getCommitsLastYear = async () => {
   try {
@@ -105,7 +107,9 @@ const getCommitsLastYear = async () => {
   }
 };
 
-export const getCommitsLastYearCached = cached(getCommitsLastYear);
+export const getCommitsLastYearCached = cached(getCommitsLastYear, {
+  key: "github-term-svg:getCommitsLastYear",
+});
 
 const getTopLanguages = async (top = 10) => {
   try {
@@ -171,7 +175,9 @@ const getTopLanguages = async (top = 10) => {
   }
 };
 
-export const getTopLanguagesCached = cached(getTopLanguages);
+export const getTopLanguagesCached = cached(getTopLanguages, {
+  key: "github-term-svg:getTopLanguages",
+});
 
 const getTopRepositories = async (top = 5) => {
   try {
@@ -225,4 +231,6 @@ const getTopRepositories = async (top = 5) => {
   }
 };
 
-export const getTopRepositoriesCached = cached(getTopRepositories);
+export const getTopRepositoriesCached = cached(getTopRepositories, {
+  key: "github-term-svg:getTopRepositories",
+});

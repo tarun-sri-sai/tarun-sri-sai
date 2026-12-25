@@ -50,4 +50,6 @@ const exportSvg = async (events = [], rows) => {
   });
 };
 
-export const exportSvgCached = cached(exportSvg);
+export const exportSvgCached = cached(exportSvg, {
+  key: "github-term-svg:exportSvg",
+});
