@@ -1,9 +1,7 @@
 services:
   dev:
     command: bash
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: ghcr.io/tarun-sri-sai/tarun-sri-sai:latest
     env_file:
       - .env
     networks:
